@@ -3,13 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu com Overlay de Vídeo</title>
+    <title>Seleção de Fases - NBeat</title>
     
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <style>
-        preload(){
-            this.load.image('background', 'assets/fundo.png');
+        @import url(https://fonts.googleapis.com/css?family=Offside);
+        @import url(https://fonts.googleapis.com/css?family=Kite+One);
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: #0d1117;
+            font-family: 'Offside', sans-serif;
+            color: #fff;
         }
-        create() {
-            this.add.image(960, 540, 'background').setDisplaySize(1920, 1080);
+
+        /* --- Vídeo de Fundo Animado --- */
+        #video-background {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -2;
+            object-fit: cover;
         }
+
+        .overlay-dim {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+
+        /* --- Estrutura da Página --- */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.7);
+            color: #ecbb15;
+            letter-spacing: 2px;
+        }
+
+        /* --- Grid de Seleção de Fases --- */
+        .fases-grid {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1200px;
+        }
+
+        /* Card de cada Fase */
+        .fase-card {
+            background: #161b22;
+            border: 2px solid #30363d;
+            border-radius: 12px;
+            width: 240px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efeito de passar o mouse no Card */
+        .fase-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: #17AC90;
+            box-shadow: 0 12px 25px rgba(23, 172, 144, 0.3);
+        }
+
+        .fase-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #0d1117; /* caso falte imagem */
+            margin-bottom: 15px;
+        }
+
+        .fase-titulo {
+            font-size: 1.2em;
+            margin: 10px 0 5px 0;
+            color: #eee;
+        }
+
+        .fase-dificuldade {
+            font-family: 'Kite One', sans-serif;
+            font-size: 0.85em;
+            color: #17AC90;
+            font-weight: bold;
+        }
+
+        /* --- Botão de Voltar --- */
+        .btn-voltar {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: transparent;
+            border: 2px solid #30363d;
+            color: #eee;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: all 0.2s;
+        }
+
+        .btn-voltar:hover {
+            background: #30363d;
+            color: #ecbb15;
+            border-color: #ecbb15;
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop id="video-background">
+        <source src="assets/video.mp4" type="video/mp4">
+    </video>
+    <div class="overlay-dim"></div>
+
+    <div class="container">
+        <a href="index.html" class="btn-voltar">← VOLTAR</a>
+
+        <h1>SELECIONE A MÚSICA</h1>
+
+        <div class="fases-grid">
+            
+            <div class="fase-card" data-fase="1">
+                <img src="assets/IARA.png" alt="Capa Fase 1">
+                <div class="fase-titulo">Fase 1: Iara</div>
+                <div class="fase-dificuldade">Dificuldade: Fácil</div>
+            </div>
+
+            <div class="fase-card" data-fase="2">
+                <img src="assets/IARA.png" alt="Capa Fase 2">
+                <div class="fase-titulo">Fase 2: NBeat Beats</div>
+                <div class="fase-dificuldade" style="color: #ecbb15;">Dificuldade: Média</div>
+            </div>
+
+            <div class="fase-card" data-fase="3">
+                <img src="assets/IARA.png" alt="Capa Fase 3">
+                <div class="fase-titulo">Fase 3: Final Boss</div>
+                <div class="fase-dificuldade" style="color: #ff4a4a;">Dificuldade: Difícil</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            // Quando o jogador clica em qualquer card de fase
+            $('.fase-card').click(function(){
+                let idFase = $(this).data('fase');
+                
+                // Salva a fase escolhida no localStorage para o Phaser ler depois
+                localStorage.setItem('fnf_fase_selecionada', idFase);
+                
+                // Redireciona para a tela do jogo do Phaser
+                window.location.href = "jogo_teste.html";
+            });
+        });
+    </script>
+</body>
+</html>
