@@ -196,6 +196,41 @@
         }
         .key-btn:hover { background: #1eaa90; }
         .key-btn.waiting { background: #ecbb15; color: black; }
+
+        button {
+            font-family: "Trebuchet MS", sans-serif;
+            font-size: 26px;
+            font-weight: bold;
+            color: white;
+
+            background: #ff9f1c;
+
+            border: 5px solid #ffffff;
+            border-radius: 18px;
+
+            padding: 15px 40px;
+            min-width: 220px;
+
+            cursor: pointer;
+
+            box-shadow: 0 7px 0 #a94f00;
+
+            transition: 0.15s;
+        }
+
+        /* Quando passar o mouse */
+        button:hover {
+            transform: scale(1.08);
+            background: #ffbf47;
+            box-shadow: 0 9px 0 #a94f00;
+        }
+
+        /* Quando clicar */
+        button:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #a94f00;
+        }
+
     </style>
 </head>
 <body>
