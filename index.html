@@ -17,7 +17,14 @@
         }
 
         body {
-            background: #0D6050; /* Cor de fundo caso o vídeo falhe */
+            background-image:
+            linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+            url("assets/menu.png");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
             font: normal 1.1em Calibri;
         }
 
@@ -193,12 +200,6 @@
 </head>
 <body>
 
-    <video autoplay muted loop id="video-background">
-        <source src="video.mp4" type="video/mp4">
-        Seu navegador não suporta vídeos.
-    </video>
-    <div class="overlay-dim"></div>
-
     <nav>
         <ul>
             <li><a href="menu_fases.html" data-title="Comece a aventura!" id="jogar-btn">JOGAR!</a></li>
@@ -294,7 +295,6 @@
 
                     // Ajusta mapeamento das setas para corresponder ao padrão addKeys do Phaser
                     if(e.keyCode === 37) codigoPhaser = "LEFT";
-                    if(e.keyCode === 38) code = "UP";
                     if(e.keyCode === 38) codigoPhaser = "UP";
                     if(e.keyCode === 39) codigoPhaser = "RIGHT";
                     if(e.keyCode === 40) codigoPhaser = "DOWN";
