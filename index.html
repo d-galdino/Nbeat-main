@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu com Overlay de Vídeo</title>
-    
+    <title>Menu NBeat</title>
+
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
     <style>
         @import url(https://fonts.googleapis.com/css?family=Kite+One);
         @import url(https://fonts.googleapis.com/css?family=Offside);
@@ -13,13 +14,13 @@
         html, body {
             height: 100%;
             margin: 0;
-            overflow: hidden; /* Evita scrolls indesejados por causa do vídeo */
+            overflow: hidden;
         }
 
         body {
             background-image:
-            linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-            url("assets/menu.png");
+                linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url("assets/menu.png");
 
             background-size: cover;
             background-position: center;
@@ -28,99 +29,96 @@
             font: normal 1.1em Calibri;
         }
 
-        /* --- Estilização do Vídeo de Fundo --- */
-        #video-background {
-            position: fixed;
-            right: 0;
-            bottom: 0;
-            min-width: 100%;
-            min-height: 100%;
-            z-index: -2; /* Fica atrás de tudo */
-            object-fit: cover; /* Garante que preencha a tela sem distorcer */
-        }
-
-        /* Overlay escuro para dar contraste ao texto */
-        .overlay-dim {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.4);
-            z-index: -1;
-        }
-
+        /* MENU PRINCIPAL */
         nav {
-            height: 25%;
-            width: 30%;
+            height: auto;
+            width: 350px;
             position: absolute;
             top: 50%;
             left: 50%;
-            -webkit-transform: translate(-50%, -50%);
             transform: translate(-50%, -50%);
             font: normal 1.2em Offside;
         }
 
-        p { margin: 5px 0; }
-        li a { display: block; }
-        a { text-decoration: none; color: #eee; transition: all linear .3s; }
-
-        a:hover {
-            color: #ecbb15;
-            position: relative;
-            cursor: pointer;
-            text-shadow: rgb(172, 136, 15) 0px 1px 0px,
-                         rgb(108, 86, 10) 0px 2px 0px,
-                         rgba(0, 0, 0, 0.199219) 0px 3px 1px,
-                         rgba(0, 0, 0, 0.296875) 0px 4px 2px;
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
         }
 
+        nav li {
+            width: 100%;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* BOTÕES PRINCIPAIS */
+        nav li a {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            padding: 16px 10px;
+
+            background: #ff9f1c;
+            color: white;
+
+            font-family: "Trebuchet MS", sans-serif;
+            font-size: 26px;
+            font-weight: bold;
+            line-height: normal;
+
+            border: 5px solid white;
+            border-radius: 20px;
+
+            box-shadow: 0 7px 0 #a94f00;
+            text-shadow: 2px 2px 0 #a94f00;
+
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        /* EFEITO AO PASSAR O MOUSE */
+        nav li a:hover {
+            background: #ffbf47;
+            color: white;
+
+            transform: scale(1.08) rotate(-2deg);
+
+            box-shadow: 0 9px 0 #a94f00;
+            cursor: pointer;
+        }
+
+        /* EFEITO AO CLICAR */
+        nav li a:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #a94f00;
+        }
+
+        /* TEXTOS EXTRAS DOS BOTÕES */
         li a:after {
             content: attr(data-title);
             padding: 4px 8px;
             line-height: 100%;
             color: #fff;
             position: absolute;
-            left: 40%;
-            top: 70%;
+            left: 50%;
+            top: 100%;
+            transform: translateX(-50%);
             white-space: nowrap;
-            z-index: 20px;
-            font-size: .7em;
-            background: rgba(23, 172, 144, .8);
+            z-index: 20;
+            font-size: 0.7em;
+            background: rgba(23, 172, 144, 0.8);
             opacity: 0;
             text-shadow: none;
+            pointer-events: none;
         }
 
         li a:hover:after {
             opacity: 1;
-            transition: all linear .5s .2s ;
+            transition: all linear 0.5s 0.2s;
         }
 
-        ul { list-style-type: none; padding: 0; margin: 0; }
-        li { width: 100%; text-align: center; line-height: 2.5em; float: left; }
-
-        li:first-child {
-            line-height: 60px;
-            font-size: 1.5em;
-            text-shadow: rgb(187, 187, 187) 0px 1px 0px,
-                         rgb(181, 181, 181) 0px 2px 0px,
-                         rgba(0, 0, 0, 0.199219) 0px 3px 1px,
-                         rgba(0, 0, 0, 0.296875) 0px 4px 3px;
-        }
-
-        li:first-child a:hover { -transform-webkit-animation: anim infinite 1.5s;}
-
-        @-webkit-keyframes anim {
-            0% { -webkit-transform: rotate(4deg); }
-            50% { -webkit-transform: rotate(-4deg); }
-            100% { -webkit-transform: rotate(4deg); }
-        }
-        @keyframes anim {
-            0% { -webkit-transform: rotate(4deg); }
-            50% { -webkit-transform: rotate(-4deg); }
-            100% { -webkit-transform: rotate(4deg); }
-        }
-
+        /* JANELAS DE OPÇÕES E MÍDIA */
         section {
             width: 400px;
             background: #222;
@@ -128,11 +126,10 @@
             position: absolute;
             top: 50%;
             left: 50%;
-            -webkit-transform: translate(-50%, -50%) scale(0.6);
             transform: translate(-50%, -50%) scale(0.6);
             opacity: 0;
             z-index: -1;
-            transition: all .3s ease-in;
+            transition: all 0.3s ease-in;
             box-shadow: 0 0 20px #000;
             font: normal 1em 'Kite One';
         }
@@ -144,10 +141,13 @@
             color: #000;
             background: #17AC90;
             font-weight: bold;
-            font-size: .9em;
+            font-size: 0.9em;
         }
 
-        section > div { padding: 10px 4px; text-align: center; }
+        section > div {
+            padding: 10px 4px;
+            text-align: center;
+        }
 
         .close:after {
             content: "X";
@@ -160,161 +160,184 @@
             position: absolute;
             top: 0;
             right: 0;
-            transition: all .2s linear;
+            transition: all 0.2s linear;
             font-family: Arial;
+            cursor: pointer;
         }
 
-        .close:hover:after { background: #FF311A; }
+        .close:hover:after {
+            background: #FF311A;
+        }
 
         .active {
-            -webkit-transform: translate(-50%, -50%) scale(1);
             transform: translate(-50%, -50%) scale(1);
-            transition: all .3s ease-out;
+            transition: all 0.3s ease-out;
             opacity: 1;
             z-index: 10;
         }
 
-        /* --- Novos estilos adicionados para a aba de Opções --- */
-        .config-row { 
-            margin: 15px 0; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            padding: 0 20px; 
+        /* CONFIGURAÇÕES */
+        .config-row {
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
         }
-        .key-btn { 
-            background: #17AC90; 
-            border: none; 
-            color: white; 
-            padding: 5px 10px; 
-            cursor: pointer; 
-            border-radius: 4px; 
-            min-width: 100px; 
+
+        .key-btn {
+            background: #17AC90;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            min-width: 100px;
             font-family: 'Offside', sans-serif;
             font-size: 0.85em;
             transition: background 0.2s;
         }
-        .key-btn:hover { background: #1eaa90; }
-        .key-btn.waiting { background: #ecbb15; color: black; }
 
-        button {
-            font-family: "Trebuchet MS", sans-serif;
-            font-size: 26px;
-            font-weight: bold;
-            color: white;
-
-            background: #ff9f1c;
-
-            border: 5px solid #ffffff;
-            border-radius: 18px;
-
-            padding: 15px 40px;
-            min-width: 220px;
-
-            cursor: pointer;
-
-            box-shadow: 0 7px 0 #a94f00;
-
-            transition: 0.15s;
+        .key-btn:hover {
+            background: #1eaa90;
         }
 
-        /* Quando passar o mouse */
-        button:hover {
-            transform: scale(1.08);
-            background: #ffbf47;
-            box-shadow: 0 9px 0 #a94f00;
-        }
-
-        /* Quando clicar */
-        button:active {
-            transform: translateY(5px);
-            box-shadow: 0 2px 0 #a94f00;
+        .key-btn.waiting {
+            background: #ecbb15;
+            color: black;
         }
 
     </style>
 </head>
+
 <body>
 
     <nav>
         <ul>
-            <li><a href="menu_fases.html" data-title="Comece a aventura!" id="jogar-btn">JOGAR!</a></li>
-            <li><a data-title="Configure o jogo" id="op-btn">OPÇÕES</a></li>
-            <li><a data-title="Músicas, imagens e mais" id="midia-btn">MÍDIA</a></li>
+            <li>
+                <a href="menu_fases.html"
+                   data-title="Comece a aventura!"
+                   id="jogar-btn">JOGAR!</a>
+            </li>
+
+            <li>
+                <a data-title="Configure o jogo"
+                   id="op-btn">OPÇÕES</a>
+            </li>
+
+            <li>
+                <a data-title="Músicas, imagens e mais"
+                   id="midia-btn">MÍDIA</a>
+            </li>
         </ul>
     </nav>
 
+    <!-- JANELA DE OPÇÕES -->
     <section id="opcoes">
         <header>
             Opções
             <div class="close"></div>
         </header>
+
         <div>
             <div class="config-row">
                 <label for="volume-slider">Volume Geral:</label>
-                <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="1">
+                <input type="range" id="volume-slider"
+                       min="0" max="1" step="0.1" value="1">
             </div>
+
             <div class="config-row">
                 <label for="mute-checkbox">Desativar Música (Mute):</label>
                 <input type="checkbox" id="mute-checkbox">
             </div>
-            
+
             <hr style="border-color: #444; margin: 15px 10px;">
-            <p style="font-size: 0.85em; color: #ecbb15;">Clique no botão e pressione a nova tecla:</p>
-            
+
+            <p style="font-size: 0.85em; color: #ecbb15;">
+                Clique no botão e pressione a nova tecla:
+            </p>
+
             <div class="config-row">
-                <span>Esquerda:</span> <button class="key-btn" id="key-left" data-lane="left">ARROWLEFT</button>
+                <span>Esquerda:</span>
+                <button class="key-btn" id="key-left" data-lane="left">
+                    ARROWLEFT
+                </button>
             </div>
+
             <div class="config-row">
-                <span>Baixo:</span> <button class="key-btn" id="key-down" data-lane="down">ARROWDOWN</button>
+                <span>Baixo:</span>
+                <button class="key-btn" id="key-down" data-lane="down">
+                    ARROWDOWN
+                </button>
             </div>
+
             <div class="config-row">
-                <span>Cima:</span> <button class="key-btn" id="key-up" data-lane="up">ARROWUP</button>
+                <span>Cima:</span>
+                <button class="key-btn" id="key-up" data-lane="up">
+                    ARROWUP
+                </button>
             </div>
+
             <div class="config-row">
-                <span>Direita:</span> <button class="key-btn" id="key-right" data-lane="right">ARROWRIGHT</button>
+                <span>Direita:</span>
+                <button class="key-btn" id="key-right" data-lane="right">
+                    ARROWRIGHT
+                </button>
             </div>
         </div>
     </section>
 
+    <!-- JANELA DE MÍDIA -->
     <section id="midia">
         <header>
             Mídia
             <div class="close"></div>
         </header>
+
         <div>
             <p>Conteúdo multimídia aqui.</p>
         </div>
     </section>
 
     <script>
-        $(document).ready(function(){
-            // Carregar configurações salvas ou definir os padrões iniciais (Caso seja a primeira execução)
-            let controls = JSON.parse(localStorage.getItem('fnf_controls')) || {
+        $(document).ready(function() {
+
+            // Carregar configurações salvas
+            let controls = JSON.parse(
+                localStorage.getItem('fnf_controls')
+            ) || {
                 left: { key: "ARROWLEFT", code: "LEFT" },
                 down: { key: "ARROWDOWN", code: "DOWN" },
                 up: { key: "ARROWUP", code: "UP" },
                 right: { key: "ARROWRIGHT", code: "RIGHT" }
             };
+
             let volume = localStorage.getItem('fnf_volume') || "1";
             let mute = localStorage.getItem('fnf_mute') === "true";
 
-            // Aplicar os valores carregados na interface visual do Menu
+            // Aplicar configurações na interface
             $("#volume-slider").val(volume);
             $("#mute-checkbox").prop('checked', mute);
+
             $("#key-left").text(controls.left.key);
             $("#key-down").text(controls.down.key);
             $("#key-up").text(controls.up.key);
             $("#key-right").text(controls.right.key);
 
-            // Ouvintes para salvar alterações de Volume/Mute instantaneamente
+            // Salvar volume
             $("#volume-slider").on('input', function() {
                 localStorage.setItem('fnf_volume', $(this).val());
             });
+
+            // Salvar Mute
             $("#mute-checkbox").on('change', function() {
-                localStorage.setItem('fnf_mute', $(this).is(':checked'));
+                localStorage.setItem(
+                    'fnf_mute',
+                    $(this).is(':checked')
+                );
             });
 
-            // Lógica para detectar e remapear as teclas
+            // Trocar teclas
             let laneAguardando = null;
 
             $(".key-btn").click(function() {
@@ -325,42 +348,60 @@
 
             $(document).keydown(function(e) {
                 if (laneAguardando) {
+
                     let nomeTecla = e.key.toUpperCase();
                     let codigoPhaser = nomeTecla;
 
-                    // Ajusta mapeamento das setas para corresponder ao padrão addKeys do Phaser
-                    if(e.keyCode === 37) codigoPhaser = "LEFT";
-                    if(e.keyCode === 38) codigoPhaser = "UP";
-                    if(e.keyCode === 39) codigoPhaser = "RIGHT";
-                    if(e.keyCode === 40) codigoPhaser = "DOWN";
-                    if(e.keyCode === 32) { nomeTecla = "ESPAÇO"; codigoPhaser = "SPACE"; }
+                    // Mapear as setas
+                    if (e.keyCode === 37) codigoPhaser = "LEFT";
+                    if (e.keyCode === 38) codigoPhaser = "UP";
+                    if (e.keyCode === 39) codigoPhaser = "RIGHT";
+                    if (e.keyCode === 40) codigoPhaser = "DOWN";
+                    if (e.keyCode === 32) {
+                        nomeTecla = "ESPAÇO";
+                        codigoPhaser = "SPACE";
+                    }
 
-                    // Atualiza o objeto local e salva no localStorage
-                    controls[laneAguardando] = { key: nomeTecla, code: codigoPhaser };
-                    localStorage.setItem('fnf_controls', JSON.stringify(controls));
+                    // Salvar nova tecla
+                    controls[laneAguardando] = {
+                        key: nomeTecla,
+                        code: codigoPhaser
+                    };
 
-                    // Atualiza o texto do botão modificado
-                    $("#key-" + laneAguardando).removeClass("waiting").text(nomeTecla);
+                    localStorage.setItem(
+                        'fnf_controls',
+                        JSON.stringify(controls)
+                    );
+
+                    // Atualizar botão
+                    $("#key-" + laneAguardando)
+                        .removeClass("waiting")
+                        .text(nomeTecla);
+
                     laneAguardando = null;
                 }
             });
 
-            // Gerenciamento das Janelas do Menu
-            $("#op-btn").click(function(event){
+            // Abrir janela de Opções
+            $("#op-btn").click(function(event) {
                 event.preventDefault();
                 $("#opcoes").addClass("active");
             });
 
-            $("#midia-btn").click(function(event){
+            // Abrir janela de Mídia
+            $("#midia-btn").click(function(event) {
                 event.preventDefault();
                 $("#midia").addClass("active");
             });
 
+            // Fechar janelas
             $(".close").click(function() {
-                laneAguardando = null; // Cancela se fechar no meio do mapeamento
+                laneAguardando = null;
                 $(this).closest("section").removeClass("active");
             });
+
         });
     </script>
+
 </body>
 </html>
