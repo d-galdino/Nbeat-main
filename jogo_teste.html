@@ -24,6 +24,9 @@ class GameScene extends Phaser.Scene {
         this.load.image('arrow_right', 'assets/green_arrow.png');
         this.load.image('personagemA', 'assets/personagens/anhanguera.png');
         this.load.image('personagemB', 'assets/personagens/amina.png');
+
+        // Sons
+        this.load.audio('musica_fundo', 'Sons/som_fundo.mp3');
     }
 
     create() {
@@ -136,6 +139,15 @@ class GameScene extends Phaser.Scene {
         });
 
         this.setupEndMenu();
+
+        // Música de fundo
+        this.musicaFundo = this.sound.add('musica_fundo', {
+            loop: true,
+            volume: 0.5
+        });
+
+        this.musicaFundo.play();
+
     }
 
     setupHealthBar() {
@@ -252,6 +264,11 @@ class GameScene extends Phaser.Scene {
 
         this.menuTitle.setText(vitoria ? "VITÓRIA!" : "GAME OVER");
         this.menuTitle.setColor(vitoria ? "#00ff00" : "#ff0000");
+        
+        if (this.musicaFundo) {
+            this.musicaFundo.stop();
+        }
+
     }
 
     checkHit(note) {
