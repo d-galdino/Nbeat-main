@@ -1,11 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seleção de Fases - NBeat</title>
-    
+
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
     <style>
         @import url(https://fonts.googleapis.com/css?family=Offside);
         @import url(https://fonts.googleapis.com/css?family=Kite+One);
@@ -19,7 +21,7 @@
             color: #fff;
         }
 
-        /* --- Vídeo de Fundo Animado --- */
+        /* Vídeo de Fundo */
         #video-background {
             position: fixed;
             right: 0;
@@ -40,7 +42,7 @@
             z-index: -1;
         }
 
-        /* --- Estrutura da Página --- */
+        /* Estrutura da Página */
         .container {
             display: flex;
             flex-direction: column;
@@ -51,6 +53,16 @@
             box-sizing: border-box;
         }
 
+        /* LOGO DO JOGO */
+        .logo-jogo {
+            width: 350px;
+            max-width: 80%;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 15px;
+            filter: drop-shadow(0px 5px 12px rgba(0,0,0,0.8));
+        }
+
         h1 {
             font-size: 2.5em;
             margin-bottom: 40px;
@@ -59,7 +71,7 @@
             letter-spacing: 2px;
         }
 
-        /* --- Grid de Seleção de Fases --- */
+        /* Grid de Seleção de Fases */
         .fases-grid {
             display: flex;
             gap: 30px;
@@ -68,7 +80,6 @@
             max-width: 1200px;
         }
 
-        /* Card de cada Fase */
         .fase-card {
             background: #161b22;
             border: 2px solid #30363d;
@@ -83,7 +94,6 @@
             overflow: hidden;
         }
 
-        /* Efeito de passar o mouse no Card */
         .fase-card:hover {
             transform: translateY(-10px) scale(1.03);
             border-color: #17AC90;
@@ -95,7 +105,7 @@
             height: 150px;
             object-fit: cover;
             border-radius: 8px;
-            background: #0d1117; /* caso falte imagem */
+            background: #0d1117;
             margin-bottom: 15px;
         }
 
@@ -112,7 +122,7 @@
             font-weight: bold;
         }
 
-        /* --- Botão de Voltar --- */
+        /* Botão de Voltar */
         .btn-voltar {
             position: absolute;
             top: 30px;
@@ -133,22 +143,46 @@
             color: #ecbb15;
             border-color: #ecbb15;
         }
+
+        /* Ajuste para telas menores */
+        @media (max-height: 700px) {
+            .logo-jogo {
+                width: 220px;
+                margin-bottom: 5px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+                margin-bottom: 20px;
+            }
+
+            .fase-card {
+                width: 190px;
+                padding: 15px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
     <video autoplay muted loop id="video-background">
         <source src="assets/video.mp4" type="video/mp4">
     </video>
+
     <div class="overlay-dim"></div>
 
     <div class="container">
+
         <a href="index.html" class="btn-voltar">← VOLTAR</a>
+
+        <!-- LOGO DO JOGO -->
+        <img src="assets/logo.png" alt="Logo NBeat" class="logo-jogo">
 
         <h1>SELECIONE A MÚSICA</h1>
 
         <div class="fases-grid">
-            
+
             <div class="fase-card" data-fase="1">
                 <div class="fase-titulo">Fase 1: Iara</div>
                 <div class="fase-dificuldade">Dificuldade: Fácil</div>
@@ -156,12 +190,16 @@
 
             <div class="fase-card" data-fase="2">
                 <div class="fase-titulo">Fase 2: NBeat Beats</div>
-                <div class="fase-dificuldade" style="color: #ecbb15;">Dificuldade: Média</div>
+                <div class="fase-dificuldade" style="color: #ecbb15;">
+                    Dificuldade: Média
+                </div>
             </div>
 
             <div class="fase-card" data-fase="3">
                 <div class="fase-titulo">Fase 3: Final Boss</div>
-                <div class="fase-dificuldade" style="color: #ff4a4a;">Dificuldade: Difícil</div>
+                <div class="fase-dificuldade" style="color: #ff4a4a;">
+                    Dificuldade: Difícil
+                </div>
             </div>
 
         </div>
@@ -169,17 +207,17 @@
 
     <script>
         $(document).ready(function(){
-            // Quando o jogador clica em qualquer card de fase
+
             $('.fase-card').click(function(){
                 let idFase = $(this).data('fase');
-                
-                // Salva a fase escolhida no localStorage para o Phaser ler depois
+
                 localStorage.setItem('fnf_fase_selecionada', idFase);
-                
-                // Redireciona para a tela do jogo do Phaser
+
                 window.location.href = "jogo_teste.html";
             });
+
         });
     </script>
+
 </body>
 </html>
