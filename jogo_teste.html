@@ -17,6 +17,9 @@ class GameScene extends Phaser.Scene {
         // Fundo
         this.load.image('background', 'assets/fundo.png');
 
+        // LOGO DO JOGO
+        this.load.image('logo', 'assets/logo.png');
+
         // CARREGAMENTO DE ASSETS
         this.load.image('arrow_left', 'assets/green_arrow.png');
         this.load.image('arrow_down', 'assets/pink_arrow.png');
@@ -42,14 +45,14 @@ class GameScene extends Phaser.Scene {
         this.sound.volume = somVolume;
         this.sound.mute = somMute;
 
-        // IMAGEM DE FUNDO
+       // IMAGEM DE FUNDO
         this.add.image(960, 540, 'background').setDisplaySize(1920, 1080);
+
+        // LOGO DO JOGO
+        this.add.image(960, 150, 'logo').setDisplaySize(400, 200);
+
         this.add.image(1600, 720, 'personagemA').setDisplaySize(500, 800);
         this.add.image(400, 720, 'personagemB').setDisplaySize(500, 800);
-
-        this.score = 0;
-        this.health = 0.5;
-        this.isGameOver = false;
 
         // CONFIGURAÇÃO DE DIFICULDADE
         this.faseSelecionada = Number(localStorage.getItem('fnf_fase_selecionada')) || 1;
