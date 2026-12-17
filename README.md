@@ -25,6 +25,6 @@ O jogo está publicado e pode ser acessado pelo link abaixo:
 [ Acessar NBeat ](https://d-galdino.github.io/Nbeat-main/)
 
 ## Autor
-Davi Galdino
+Davi Galdino, Samya Crislane, Gabriel e paulo Andre
 
 Projeto desenvolvido para praticar e aprimorar conhecimentos em desenvolvimento web e programação de jogos.
